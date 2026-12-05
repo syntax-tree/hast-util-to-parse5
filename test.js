@@ -11,6 +11,20 @@ test('toParse5', async function (t) {
     ])
   })
 
+  await t.test('should throw on non-nodes', async function () {
+    assert.throws(function () {
+      // @ts-expect-error: check how the runtime handles a non-node.
+      toParse5(true)
+    }, new Error('Expected node, not `true`'))
+  })
+
+  await t.test('should throw on unknown nodes', async function () {
+    assert.throws(function () {
+      // @ts-expect-error: check how the runtime handles an unknown node.
+      toParse5({type: 'foo'})
+    }, new Error('Cannot compile unknown node `foo`'))
+  })
+
   await t.test('should transform a root (no-quirks)', async function () {
     assert.deepEqual(
       json(
