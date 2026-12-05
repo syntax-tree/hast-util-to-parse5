@@ -334,6 +334,19 @@ test('element', async function (t) {
       json(expected)
     )
   })
+
+  await t.test(
+    'should ignore `content` on elements other than HTML templates',
+    async function () {
+      const expected = parseFragment('<svg><template></template></svg>')
+        .childNodes[0]
+      expected.parentNode = null
+      const node = s('template')
+      node.content = {type: 'root', children: [s('circle')]}
+
+      assert.deepEqual(json(toParse5(s('svg', [node]))), json(expected))
+    }
+  )
 })
 
 test('position', async function (t) {
