@@ -201,6 +201,7 @@ test('element', async function (t) {
                     // Unknown booleans are ignored.
                     ignored: false,
                     // Falsey known booleans are ignored.
+                    // @ts-expect-error: check how a non-boolean falsey value is handled.
                     disabled: 0,
                     // Unknown props are left as-is.
                     foo: 'bar',
@@ -322,8 +323,8 @@ test('position', async function (t) {
     }).childNodes[0]
     expected.parentNode = null
 
-    assert(expected.sourceCodeLocation, 'expected position')
-    assert('startTag' in expected.sourceCodeLocation, 'expected position')
+    assert.ok(expected.sourceCodeLocation, 'expected position')
+    assert.ok('startTag' in expected.sourceCodeLocation, 'expected position')
     delete expected.sourceCodeLocation.startTag
 
     assert.deepEqual(
@@ -400,7 +401,8 @@ test('svg', async function (t) {
     const expected = parseFragment(
       '<svg><circle cx="60"  cy="60" r="50" fill="red"/></svg>'
     ).childNodes[0]
-    assert(expected && 'childNodes' in expected)
+    assert.ok(expected)
+    assert.ok('childNodes' in expected)
     const expectedChild = expected.childNodes[0]
     expectedChild.parentNode = null
 
@@ -422,9 +424,13 @@ test('svg', async function (t) {
 })
 
 /**
+ * Serialize and parse a value, to drop circular references.
+ *
  * @param {unknown} value
+ *   Thing to clone.
  * @returns {unknown}
+ *   Clone.
  */
-export function json(value) {
+function json(value) {
   return JSON.parse(stringify(value))
 }

@@ -1,14 +1,15 @@
 # hast-util-to-parse5
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
+[![Sponsors][badge-sponsors-image]][badge-collective-url]
+[![Backers][badge-backers-image]][badge-collective-url]
+[![Chat][badge-chat-image]][badge-chat-url]
 
-[hast][] utility to transform to a [`parse5`][parse5] [AST][parse5-node].
+[hast][github-hast] utility to transform to a [`parse5`][github-parse5]
+[AST][github-parse5-node].
 
 ## Contents
 
@@ -37,13 +38,14 @@ Well, because it’s more code weight to use adapters, and more fragile.
 
 This package is useful when working with `parse5`, and for some reason want to
 generate its AST again.
-The inverse utility, [`hast-util-from-parse5`][hast-util-from-parse5], is more
-likely what you want.
+The inverse utility,
+[`hast-util-from-parse5`][github-hast-util-from-parse5],
+is more likely what you want.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+), install with [npm][npmjs-install]:
 
 ```sh
 npm install hast-util-to-parse5
@@ -99,14 +101,14 @@ Transform a hast tree to a `parse5` AST.
 
 ###### Parameters
 
-* `tree` ([`HastNode`][hast-node])
+* `tree` ([`HastNode`][github-hast-nodes])
   — tree to transform
 * `options` ([`Options`][api-options], optional)
   — configuration
 
 ###### Returns
 
-`parse5` node ([`Parse5Node`][parse5-node]).
+`parse5` node ([`Parse5Node`][github-parse5-node]).
 
 ### `Options`
 
@@ -146,11 +148,11 @@ compatible with Node.js 16.
 ## Security
 
 Use of `hast-util-to-parse5` can open you up to a
-[cross-site scripting (XSS)][xss] attack if the hast tree is unsafe.
+[cross-site scripting (XSS)][wikipedia-xss] attack if the hast tree is unsafe.
 
 ## Related
 
-* [`hast-util-from-parse5`](https://github.com/syntax-tree/hast-util-from-parse5)
+* [`hast-util-from-parse5`][github-hast-util-from-parse5]
   — transform from Parse5’s AST to hast
 * [`hast-util-to-nlcst`](https://github.com/syntax-tree/hast-util-to-nlcst)
   — transform hast to nlcst
@@ -165,80 +167,80 @@ Use of `hast-util-to-parse5` can open you up to a
 
 ## Contribute
 
-See [`contributing.md`][contributing] in [`syntax-tree/.github`][health] for
-ways to get started.
-See [`support.md`][support] for ways to get help.
+See [`contributing.md`][health-contributing] in
+[`syntax-tree/.github`][health] for ways to get started.
+See [`support.md`][health-support] for ways to get help.
 
-This project has a [code of conduct][coc].
+This project has a [code of conduct][health-coc].
 By interacting with this repository, organization, or community you agree to
 abide by its terms.
 
 ## License
 
-[MIT][license] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
 
 <!-- Definitions -->
-
-[build-badge]: https://github.com/syntax-tree/hast-util-to-parse5/workflows/main/badge.svg
-
-[build]: https://github.com/syntax-tree/hast-util-to-parse5/actions
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/syntax-tree/hast-util-to-parse5.svg
-
-[coverage]: https://codecov.io/github/syntax-tree/hast-util-to-parse5
-
-[downloads-badge]: https://img.shields.io/npm/dm/hast-util-to-parse5.svg
-
-[downloads]: https://www.npmjs.com/package/hast-util-to-parse5
-
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size&query=$.size.compressedSize&url=https://deno.bundlejs.com/?q=hast-util-to-parse5
-
-[size]: https://bundlejs.com/?q=hast-util-to-parse5
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
-
-[collective]: https://opencollective.com/unified
-
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
-
-[chat]: https://github.com/syntax-tree/unist/discussions
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
-
-[esmsh]: https://esm.sh
-
-[typescript]: https://www.typescriptlang.org
-
-[license]: license
-
-[author]: https://wooorm.com
-
-[health]: https://github.com/syntax-tree/.github
-
-[contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
-
-[support]: https://github.com/syntax-tree/.github/blob/main/support.md
-
-[coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
-
-[xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
-
-[hast]: https://github.com/syntax-tree/hast
-
-[hast-node]: https://github.com/syntax-tree/hast#nodes
-
-[parse5]: https://github.com/inikulin/parse5
-
-[parse5-node]: https://github.com/inikulin/parse5/blob/master/packages/parse5/lib/tree-adapters/default.ts
-
-[hast-util-from-parse5]: https://github.com/syntax-tree/hast-util-from-parse5
-
-[api-to-parse5]: #toparse5tree-options
 
 [api-options]: #options
 
 [api-space]: #space
+
+[api-to-parse5]: #toparse5tree-options
+
+[badge-backers-image]: https://opencollective.com/unified/backers/badge.svg
+
+[badge-build-image]: https://github.com/syntax-tree/hast-util-to-parse5/workflows/main/badge.svg
+
+[badge-build-url]: https://github.com/syntax-tree/hast-util-to-parse5/actions
+
+[badge-chat-image]: https://img.shields.io/badge/chat-discussions-success.svg
+
+[badge-chat-url]: https://github.com/syntax-tree/unist/discussions
+
+[badge-collective-url]: https://opencollective.com/unified
+
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/syntax-tree/hast-util-to-parse5.svg
+
+[badge-coverage-url]: https://codecov.io/github/syntax-tree/hast-util-to-parse5
+
+[badge-downloads-image]: https://img.shields.io/npm/dm/hast-util-to-parse5.svg
+
+[badge-downloads-url]: https://www.npmjs.com/package/hast-util-to-parse5
+
+[badge-size-image]: https://img.shields.io/bundlejs/size/hast-util-to-parse5
+
+[badge-size-url]: https://bundlejs.com/?q=hast-util-to-parse5
+
+[badge-sponsors-image]: https://opencollective.com/unified/sponsors/badge.svg
+
+[esmsh]: https://esm.sh
+
+[file-license]: license
+
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[github-hast]: https://github.com/syntax-tree/hast
+
+[github-hast-nodes]: https://github.com/syntax-tree/hast#nodes
+
+[github-hast-util-from-parse5]: https://github.com/syntax-tree/hast-util-from-parse5
+
+[github-parse5]: https://github.com/inikulin/parse5
+
+[github-parse5-node]: https://github.com/inikulin/parse5/blob/master/packages/parse5/lib/tree-adapters/default.ts
+
+[health]: https://github.com/syntax-tree/.github
+
+[health-coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
+
+[health-contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
+
+[health-support]: https://github.com/syntax-tree/.github/blob/main/support.md
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
+
+[typescript]: https://www.typescriptlang.org
+
+[wikipedia-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
+
+[wooorm]: https://wooorm.com
