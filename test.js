@@ -1,8 +1,14 @@
+/**
+ * @import {Nodes} from 'hast'
+ */
+
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {h, s} from 'hastscript'
 import stringify from 'json-stringify-safe'
 import {toParse5} from 'hast-util-to-parse5'
 import {parse, parseFragment} from 'parse5'
+import {webNamespaces} from 'web-namespaces'
 
 test('toParse5', async function (t) {
   await t.test('should expose the public api', async function () {
@@ -436,6 +442,90 @@ test('svg', async function (t) {
     )
   })
 })
+
+test('namespaces', async function (t) {
+  await t.test('should create MathML elements', async function () {
+    assert.equal(innermostNamespace(h('math')), webNamespaces.mathml)
+  })
+
+  await t.test('should switch to HTML in `foreignObject`', async function () {
+    assert.equal(
+      innermostNamespace(s('svg', s('foreignObject', h('b')))),
+      webNamespaces.html
+    )
+  })
+
+  await t.test('should switch to HTML in `mi`', async function () {
+    assert.equal(
+      innermostNamespace(h('math', h('mi', h('b')))),
+      webNamespaces.html
+    )
+  })
+
+  await t.test(
+    'should not switch to HTML on `mglyph` in `mi`',
+    async function () {
+      assert.equal(
+        innermostNamespace(h('math', h('mi', h('mglyph')))),
+        webNamespaces.mathml
+      )
+    }
+  )
+
+  await t.test(
+    'should switch to HTML in `annotation-xml` w/ an HTML encoding',
+    async function () {
+      assert.equal(
+        innermostNamespace(
+          h('math', h('annotation-xml', {encoding: 'Text/HTML'}, h('b')))
+        ),
+        webNamespaces.html
+      )
+    }
+  )
+
+  await t.test(
+    'should not switch to HTML in `annotation-xml` w/o an HTML encoding',
+    async function () {
+      assert.equal(
+        innermostNamespace(h('math', h('annotation-xml', h('mrow')))),
+        webNamespaces.mathml
+      )
+    }
+  )
+
+  await t.test(
+    'should switch to SVG on `svg` in `annotation-xml`',
+    async function () {
+      assert.equal(
+        innermostNamespace(h('math', h('annotation-xml', s('svg')))),
+        webNamespaces.svg
+      )
+    }
+  )
+})
+
+/**
+ * Get the namespace of the innermost element of a tree.
+ *
+ * @param {Nodes} tree
+ *   hast tree.
+ * @returns {string}
+ *   Namespace.
+ */
+function innermostNamespace(tree) {
+  const result = toParse5(tree)
+  assert.ok('tagName' in result)
+  let node = result
+
+  while (node.childNodes.length > 0) {
+    const child = node.childNodes[node.childNodes.length - 1]
+    assert.ok('tagName' in child)
+    node = child
+  }
+
+  return node.namespaceURI
+}
 
 /**
  * Serialize and parse a value, to drop circular references.
